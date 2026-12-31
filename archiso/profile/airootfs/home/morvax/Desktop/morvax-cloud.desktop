@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=Morvax Cloud
+Comment=Open the local Morvax Cloud desktop
+Exec=/usr/local/bin/morvax-cloud
+Icon=applications-internet
+Terminal=false
+Categories=Network;Utility;
