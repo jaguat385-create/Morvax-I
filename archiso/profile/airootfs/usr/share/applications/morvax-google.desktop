@@ -1,0 +1,9 @@
+[Desktop Entry]
+Version=1.0
+Type=Application
+Name=Google
+Comment=Open Google in Chromium
+Exec=chromium --new-window https://www.google.com/
+Icon=chromium
+Terminal=false
+Categories=Network;WebBrowser;
