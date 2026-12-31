@@ -83,11 +83,12 @@
     selectedId = id; renderControls();
     saveMessage.textContent = "Botão adicionado. Arraste para posicionar.";
   });
-  controlLayer.addEventListener("dblclick", (event) => {
-    const button = event.target.closest(".virtual-control");
-    if (!button || !selectedId) return;
+  $("#remove-control").addEventListener("click", () => {
+    if (!selectedId) { saveMessage.textContent = "Selecione um botão primeiro."; return; }
     layouts[currentPlatform()] = layouts[currentPlatform()].filter((item) => item.id !== selectedId);
-    selectedId = null; renderControls(); saveMessage.textContent = "Botão removido do layout atual.";
+    selectedId = null;
+    renderControls();
+    saveMessage.textContent = "Botão removido do layout atual.";
   });
   $("#save-controls").addEventListener("click", () => {
     localStorage.setItem("morvax.controlLayouts", JSON.stringify(layouts));
