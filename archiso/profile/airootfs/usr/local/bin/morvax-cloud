@@ -1,0 +1,7 @@
+#!/usr/bin/env bash
+set -euo pipefail
+URL="https://jaguat385-create.github.io/Morvax-I/"
+if command -v chromium >/dev/null 2>&1; then
+  exec chromium --app="$URL" --no-first-run
+fi
+exec xdg-open "$URL"
