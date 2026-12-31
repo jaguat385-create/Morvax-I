@@ -1,0 +1,9 @@
+[Desktop Entry]
+Version=1.0
+Type=Application
+Name=ChatGPT
+Comment=Open ChatGPT in Chromium
+Exec=chromium --new-window https://chatgpt.com/
+Icon=chromium
+Terminal=false
+Categories=Network;WebBrowser;
