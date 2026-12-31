@@ -13,4 +13,5 @@ airootfs_image_type="squashfs"
 file_permissions=(
   ["/etc/shadow"]="0:0:400"
   ["/root"]="0:0:750"
+  ["/usr/local/bin/morvax-boost"]="0:0:755"
 )
