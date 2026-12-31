@@ -9,27 +9,33 @@ on:
       - ".github/workflows/build-iso.yml"
       - "README.md"
 
+concurrency:
+  group: morvax-i-build-${{ github.ref }}
+  cancel-in-progress: true
+
 permissions:
   contents: read
 
 jobs:
   build:
     runs-on: ubuntu-latest
-    container:
-      image: archlinux:latest
     steps:
-      - name: Install build tools
-        run: |
-          pacman -Syu --noconfirm
-          pacman -S --noconfirm --needed archiso git
-
       - name: Checkout source
         uses: actions/checkout@v4
 
-      - name: Build ISO
+      - name: Build ISO in privileged Arch Linux container
         run: |
-          mkdir -p out work
-          mkarchiso -v -w work -o out archiso/profile
+          docker pull archlinux:latest
+          docker run --rm --privileged \
+            -v "$GITHUB_WORKSPACE:/workspace" \
+            -w /workspace \
+            archlinux:latest \
+            bash -euxo pipefail -c '
+              pacman -Syu --noconfirm
+              pacman -S --noconfirm --needed archiso
+              mkdir -p out work
+              mkarchiso -v -w work -o out archiso/profile
+            '
 
       - name: Upload ISO artifact
         uses: actions/upload-artifact@v4
