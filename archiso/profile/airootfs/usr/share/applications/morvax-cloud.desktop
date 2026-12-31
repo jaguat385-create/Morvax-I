@@ -2,8 +2,8 @@
 Version=1.0
 Type=Application
 Name=Morvax Cloud
-Comment=Open the Morvax desktop and N.O.V.A. assistant
-Exec=chromium --app=https://jaguat385-create.github.io/Morvax-I/ --no-first-run
+Comment=Open the built-in Morvax desktop and N.O.V.A. assistant
+Exec=/usr/local/bin/morvax-cloud
 Icon=computer
 Terminal=false
 Categories=Game;Network;System;

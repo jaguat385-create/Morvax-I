@@ -1,7 +1,7 @@
 [Desktop Entry]
 Type=Application
-Name=N.O.V.A. Bridge
-Comment=Start the local N.O.V.A. integration service
-Exec=systemctl --user start morvax-nova-bridge.service
+Name=Morvax Cloud Services
+Comment=Start the local Morvax Cloud interface and N.O.V.A. Bridge
+Exec=systemctl --user start morvax-cloud-web.service morvax-nova-bridge.service
 Terminal=false
 X-KDE-autostart-after=panel

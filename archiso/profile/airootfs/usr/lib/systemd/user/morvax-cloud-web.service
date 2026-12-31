@@ -1,0 +1,14 @@
+[Unit]
+Description=Morvax Cloud local desktop interface
+After=graphical-session.target
+
+[Service]
+Type=simple
+ExecStart=/usr/bin/python -m http.server 8766 --bind 127.0.0.1 --directory /opt/morvax/cloud
+Restart=on-failure
+RestartSec=2
+NoNewPrivileges=true
+PrivateTmp=true
+
+[Install]
+WantedBy=default.target
