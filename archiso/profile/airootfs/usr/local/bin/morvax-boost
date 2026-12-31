@@ -1,0 +1,30 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+# Morvax Boost prototype: reversible power profile selector.
+# It does not overclock hardware or terminate user processes.
+
+usage() { echo "Uso: sudo morvax-boost [balanced|performance|power-saver|status]"; }
+
+if [[ $EUID -ne 0 ]]; then
+  echo "Use sudo para alterar o perfil de energia."
+  exit 1
+fi
+command -v powerprofilesctl >/dev/null 2>&1 || {
+  echo "power-profiles-daemon não está instalado."
+  exit 1
+}
+case "${1:-status}" in
+  balanced|performance|power-saver)
+    powerprofilesctl set "$1"
+    ;;
+  status)
+    powerprofilesctl get
+    exit 0
+    ;;
+  *)
+    usage
+    exit 2
+    ;;
+esac
+powerprofilesctl get
