@@ -1,0 +1,7 @@
+[Desktop Entry]
+Type=Application
+Name=N.O.V.A. Bridge
+Comment=Start the local N.O.V.A. integration service
+Exec=systemctl --user start morvax-nova-bridge.service
+Terminal=false
+X-KDE-autostart-after=panel
