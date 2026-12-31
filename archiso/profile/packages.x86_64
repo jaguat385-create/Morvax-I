@@ -3,6 +3,9 @@ linux
 linux-firmware
 mkinitcpio-archiso
 plasma-meta
+plasma-x11-session
+xorg-server
+xorg-xinit
 sddm
 konsole
 dolphin
